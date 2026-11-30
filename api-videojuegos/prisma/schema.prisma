@@ -1,0 +1,33 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Plataforma {
+  id          Int          @id @default(autoincrement())
+  nombre      String
+  empresa     String?
+  videojuegos Videojuego[]
+}
+
+model Videojuego {
+  id            Int       @id @default(autoincrement())
+  titulo        String
+  genero        String?
+  horasJugadas  Int
+  completado    Boolean   @default(false)
+  puntuacion    Int?
+  desarrollador String    @default("Estudio Independiente")
+  favorito      Boolean   @default(false) // 
+  plataformaId  Int
+  plaforma      Plataforma @relation(fields: [plataformaId], references: [id])
+  creadoEn      DateTime  @default(now())
+}
