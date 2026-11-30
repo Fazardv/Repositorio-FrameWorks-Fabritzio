@@ -8,7 +8,6 @@ import cors from "cors";
 
 const PORT = process.env.PORT || 3000;
 const app = express();
-const PORT = 3000;
 const origenes = process.env.FRONTEND_URL
   ? process.env.FRONTEND_URL.split(",").map((o) => o.trim())
   : ["http://localhost:5173", "http://localhost:4173"];
