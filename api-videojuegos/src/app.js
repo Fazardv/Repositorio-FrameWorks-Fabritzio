@@ -5,14 +5,22 @@ import { logger } from "./middleware/logger.js";
 //agregado
 import cors from "cors";
 
+
+const PORT = process.env.PORT || 3000;
 const app = express();
 const PORT = 3000;
+const origenes = process.env.FRONTEND_URL
+  ? process.env.FRONTEND_URL.split(",").map((o) => o.trim())
+  : ["http://localhost:5173", "http://localhost:4173"];
+app.use(cors({ origin: origenes }));
 //agregado
 app.use(
   cors({
     origin: ["http://localhost:5173", "http://localhost:4173"]
   })
 );
+
+app.listen(PORT, () => console.log(`Servidor en puerto ${PORT}`));
 
 app.use(express.json());
 app.use(logger);
@@ -24,7 +32,8 @@ app.get("/", (req, res) => {
     estado: "funcionando"
   });
 });
-
+//ruta de salud
+app.get("/", (req, res) => res.json({ estado: "ok" }));
 // Registrar routers
 app.use("/api/videojuegos", videojuegosRouter);
 app.use("/api/plataformas", plataformasRouter);
